@@ -1,0 +1,48 @@
+{
+  "name": "tixl-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for TiXL (Tooll 3) via its localhost TCP Debug Bridge",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "tixl-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "data/catalog-*.json",
+    ".claude/skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tixl",
+    "tooll3",
+    "claude-code",
+    "creative-coding",
+    "shaders",
+    "generative-art"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "dev": "tsx src/index.ts",
+    "probe:step0": "node scripts/step0-probe.mjs",
+    "build:catalog": "tsc && node dist/catalog/build-cli.js",
+    "test:regression": "tsc && node dist/tests/regression-cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

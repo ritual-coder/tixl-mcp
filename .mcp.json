@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tixl": {
+      "command": "node",
+      "args": ["./dist/index.js"],
+      "env": {
+        "TIXL_BRIDGE_PORT": "9042"
+      }
+    }
+  }
+}
