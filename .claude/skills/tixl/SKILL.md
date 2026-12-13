@@ -21,14 +21,14 @@ Follow this workflow so every graph builds cleanly on the first try:
 - **Pull-based rendering**: TiXL only evaluates what the Output Window pulls. Pass `pinRef` in `tixl_build_chain` (or call `tixl_pin_output`) on your final `RenderTarget`, `OrbitCamera`, or `Texture2D` FX node, then call `tixl_screenshot` (`target: "output"` or `"ui"`) to visually inspect your work.
 
 ## 4. Key TiXL Rules (Enforced by the MCP)
-- **Connection-only inputs** (`Command`, `Texture2D`, `MeshBuffers`, `BufferWithViews`, `ShaderGraphNode`, etc.): ALWAYS use `tixl_connect`, never `tixl_set_input`.
+- **Connection-only inputs** (`Command`, `Texture2D`, `MeshBuffers`, `BufferWithViews`, `ShaderGraphNode`, etc.): use `tixl_connect`, not `tixl_set_input`.
 - **Single-input rewiring cannot be undone**: `tixl_connect` refuses to overwrite an existing single-input wire unless you explicitly pass `replace: true`. Use `tixl_replaced_wires` to see any replaced sources.
 - **No single-wire disconnect**: To remove wiring, use `tixl_delete_op` or `tixl_delete_selection` (`disconnect: true`).
 - **Multi-inputs append by default**: Pass `position: "first"` or `multiInputIndex: 0` only when you want to insert at the front.
 - **Enums**: Pass option names or numbers to `tixl_set_input` — the MCP automatically sends integers for mapped-int enums and canonical names for native enums.
 - **Nested compositions**: Passing `compositionId` never moves the user's view, but node-level diagnostics are unavailable unless that composition is focused in TiXL. Always check `feedback.shaderErrors`, `feedback.logWarningsAndErrors`, and `feedback.nodeDiagnostics` after edits.
 
-## 5. Custom Shaders & Operators (Phase 2a & 2b)
+## 5. Custom Shaders & Operators
 - Only editable user projects (listed via `tixl_list_projects`) may be edited — built-in packages like `Lib` are read-only and refused.
 - Use `tixl_read_project_file` → `tixl_edit_project_file` on existing `.hlsl`, `.slang`, or `.cs` files (automatic backups are saved before each write).
 - Use `tixl_create_operator` to create a brand-new custom operator (`.cs` + `.t3` + `.t3ui` with fresh lowercase GUIDs) inside an editable user project (`kind: "value" | "composite" | "sdf"`). It checks all input/output types against TiXL's registered types BEFORE reloading (preventing the unregistered-type modal freeze), calls `reload`, verifies the new symbol loaded in TiXL, and adds it to the catalog.
